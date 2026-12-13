@@ -260,3 +260,421 @@ select{border-color:#e3c9c2;border-radius:14px}
 .legend i {
   border: 1px solid rgba(0, 0, 0, .18);
 }
+
+
+/* HMIB_DESIGN_UPDATE_V4 */
+
+/* 전체 고딕체 통일 */
+html,
+body,
+#app,
+button,
+select,
+input,
+header,
+main,
+h1,
+h2,
+h3,
+p,
+small,
+strong,
+.welcome-copy h1,
+.welcome-copy .eng-title,
+header b,
+header span {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Pretendard",
+    "Noto Sans KR",
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* 둥근 배경 무늬 제거 */
+#app {
+  background: #fff8f3 !important;
+}
+
+#app::before {
+  display: none !important;
+}
+
+/* 로고의 흰 배경을 단색 배경과 자연스럽게 합성 */
+header .swu-logo {
+  background: transparent !important;
+  border-radius: 0 !important;
+  mix-blend-mode: multiply;
+}
+
+/* 국기 이미지 중앙 정렬 */
+.language-actions .flag-img {
+  display: block !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: 50% 50% !important;
+  transform: none !important;
+}
+
+/* 새로운 좌석 도식 */
+.seat-diagram {
+  padding: 12px;
+  overflow: hidden;
+  border: 2px solid #dfc7c0;
+  border-radius: 18px;
+  background: #f7eee9;
+}
+
+.diagram-zone-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #70474b;
+  font-size: .88rem;
+  font-weight: 800;
+}
+
+.tier-zone {
+  padding: 10px 8px;
+  border-radius: 13px;
+  background: #ead9d1;
+}
+
+.tier-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 61px;
+  padding: 5px 7px;
+  border-bottom: 2px solid #ceb5ab;
+  background: #f5e9e3;
+}
+
+.tier-row:first-of-type {
+  border-radius: 10px 10px 0 0;
+}
+
+.tier-row:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.zone-name {
+  display: grid;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #86505a;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 900;
+}
+
+.tier-seats,
+.floor-seats {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.diagram-aisle {
+  margin: 8px 0;
+  padding: 5px;
+  border-top: 2px dashed #cdb8b0;
+  border-bottom: 2px dashed #cdb8b0;
+  color: #92726d;
+  font-size: .72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.floor-zone {
+  padding: 10px 8px;
+  border-radius: 13px;
+  background: #eee8df;
+}
+
+.floor-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+
+.floor-row:last-child {
+  margin-bottom: 0;
+}
+
+.diagram-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px !important;
+  padding: 4px 2px !important;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-shadow: none !important;
+  font-size: .72rem !important;
+  line-height: 1.1;
+}
+
+.floor-row .diagram-seat {
+  min-height: 55px !important;
+  border-radius: 9px;
+}
+
+.diagram-seat b {
+  font-size: .8rem;
+  font-weight: 900;
+}
+
+.diagram-seat small {
+  margin-top: 3px;
+  font-size: .61rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.diagram-seat.available {
+  border-color: #3a9a59;
+  background: #d3f0d9;
+  color: #17572e;
+}
+
+.diagram-seat.used {
+  border-color: #b73d3d;
+  background: #d85b58;
+  color: #fff;
+}
+
+.diagram-seat.used.warn {
+  border-color: #b85e12;
+  background: #f29a38;
+  color: #fff;
+}
+
+.diagram-seat.selected {
+  border-color: #2187b8;
+  background: #59bced;
+  color: #083d57;
+  box-shadow: 0 0 0 3px rgba(89, 188, 237, .25) !important;
+}
+
+.diagram-seat:disabled {
+  opacity: 1 !important;
+}
+
+.seat-diagram.readonly .diagram-seat {
+  pointer-events: none;
+}
+
+.diagram-facilities {
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #d5c6bf;
+  color: #654b47;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 9px;
+  color: #624944;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.diagram-legend i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+
+.legend-free {
+  background: #d3f0d9;
+}
+
+.legend-used {
+  background: #d85b58;
+}
+
+.legend-selected {
+  background: #59bced;
+}
+
+.legend-warning {
+  background: #f29a38;
+}
+
+.auth-help {
+  font-size: .95rem;
+}
+
+/* 대기 취소·퇴장 확인 모달 */
+.kiosk-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(36, 22, 24, .58);
+  backdrop-filter: blur(2px);
+}
+
+.kiosk-modal {
+  width: 100%;
+  max-width: 430px;
+  padding: 25px 20px 20px;
+  border-radius: 22px;
+  background: #fffdfb;
+  box-shadow: 0 18px 48px rgba(40, 15, 20, .3);
+  text-align: center;
+}
+
+.kiosk-modal h3 {
+  margin: 0 0 13px;
+  color: #842638;
+  font-size: 1.4rem;
+}
+
+.kiosk-modal p {
+  margin-bottom: 22px;
+  color: #523a37;
+  font-size: 1rem;
+}
+
+.kiosk-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.kiosk-modal-actions button {
+  flex: 1;
+  min-height: 58px;
+  padding: 12px 8px;
+  font-size: 1rem;
+}
+
+.kiosk-modal-actions .modal-cancel {
+  border: 2px solid #8e3545;
+  background: #fff;
+  color: #712632;
+  box-shadow: none;
+}
+
+
+/* HMIB_DESIGN_UPDATE_V5 */
+
+/* 모달을 키오스크 화면 정중앙에 고정 */
+#app > .kiosk-modal-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 28px !important;
+  margin: 0 !important;
+}
+
+#app > .kiosk-modal-overlay .kiosk-modal {
+  position: relative !important;
+  margin: 0 !important;
+}
+
+/* 투명 처리된 로고 색상 유지 */
+header .swu-logo {
+  background: transparent !important;
+  border-radius: 0 !important;
+  mix-blend-mode: normal !important;
+}
+
+/* 좌석 선택 화면에서 이용 중인 좌석만 흐리게 */
+.seat-diagram.selectable .diagram-seat.used {
+  opacity: .46 !important;
+  cursor: not-allowed !important;
+}
+
+.seat-diagram.selectable .diagram-seat.available,
+.seat-diagram.selectable .diagram-seat.selected {
+  opacity: 1 !important;
+}
+
+/* 자동 로그아웃 안내 */
+.auto-return {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.auto-return strong {
+  display: block;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.auto-return small {
+  display: block;
+  color: #80605d;
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+.countdown-number {
+  color: #8f2638;
+  font-size: 1.25em;
+  font-weight: 900;
+}
+
+
+/* HMIB_AVAILABLE_SEAT_V6 */
+
+/* 선택 가능한 좌석을 누를 수 있는 버튼처럼 강조 */
+.seat-diagram.selectable .diagram-seat.available {
+  opacity: 1 !important;
+  border: 3px solid #23824b !important;
+  background: #78d69a !important;
+  color: #0c4727 !important;
+  box-shadow: 0 4px 8px rgba(35, 130, 75, .24) !important;
+  cursor: pointer !important;
+}
+
+.seat-diagram.selectable .diagram-seat.available b,
+.seat-diagram.selectable .diagram-seat.available small {
+  color: #0c4727 !important;
+  font-weight: 900 !important;
+}
+
+.seat-diagram.selectable .diagram-seat.available:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 4px rgba(35, 130, 75, .2) !important;
+}
+
+/* 범례 색상도 실제 좌석과 통일 */
+.diagram-legend .legend-free {
+  background: #78d69a !important;
+  border-color: #23824b !important;
+}
