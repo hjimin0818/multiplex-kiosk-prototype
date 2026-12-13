@@ -678,3 +678,8 @@ header .swu-logo {
   background: #78d69a !important;
   border-color: #23824b !important;
 }
+
+/* 좌석 배치도 하단 시설 안내 숨김 */
+.diagram-facilities {
+  display: none !important;
+}
