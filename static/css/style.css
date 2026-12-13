@@ -114,3 +114,149 @@ select{border-color:#e3c9c2;border-radius:14px}
   font-weight: 700;
   text-align: center;
 }
+
+
+/* HMIB_UI_UPDATE_V2 */
+
+:root {
+  --seat-free: #3f9f62;
+  --seat-used: #c94747;
+  --seat-warn: #e58b2a;
+}
+
+/* 두 번째 화면 좌석 숫자 */
+.stat-free b {
+  color: var(--seat-free) !important;
+}
+
+.stat-used b {
+  color: var(--seat-used) !important;
+}
+
+/* 두 번째·세 번째 화면 좌석 색상 */
+.pm .cell:not(.used):not(.sel) {
+  background: rgba(207, 239, 216, .96);
+  border-color: var(--seat-free);
+  color: #15552e;
+}
+
+.pm .cell.used {
+  background: rgba(201, 71, 71, .92);
+  border-color: var(--seat-used);
+  color: #fff;
+}
+
+.pm .cell.used.warn {
+  background: rgba(229, 139, 42, .96);
+  border-color: var(--seat-warn);
+  color: #fff;
+}
+
+/* 프로토타입 테스트 전용 영역 */
+.prototype-tools {
+  margin-top: 10px;
+  padding: 14px;
+  border: 2px dashed #bb5364;
+  border-radius: 18px;
+  background: #fff0f2;
+  text-align: center;
+}
+
+.prototype-tools strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #8f2638;
+  font-size: 1rem;
+}
+
+.prototype-tools p {
+  margin-bottom: 10px;
+  color: #7a4b53;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.prototype-tools button {
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #87515b;
+  font-size: .82rem;
+  box-shadow: none;
+}
+
+
+/* HMIB_SEAT_CLARITY_V3 */
+
+/* 사진 위 좌석 표시를 선명하게 */
+.pm .cell {
+  opacity: 1 !important;
+  filter: none !important;
+  padding: 3px 1px !important;
+  border-width: 3px !important;
+  box-shadow: 0 3px 8px rgba(45, 24, 20, .3) !important;
+}
+
+/* 이용 가능 */
+.pm .cell:not(.used):not(.sel) {
+  background: #c9f0d2 !important;
+  border-color: #248c49 !important;
+  color: #104c27 !important;
+}
+
+/* 이용 중 */
+.pm .cell.used {
+  background: #d85b58 !important;
+  border-color: #a62e2e !important;
+  color: #fff !important;
+}
+
+/* 종료 10분 이하 */
+.pm .cell.used.warn {
+  background: #f29a38 !important;
+  border-color: #b65b0c !important;
+  color: #fff !important;
+}
+
+/* 선택된 좌석 */
+.pm .cell.sel {
+  background: #96364a !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+/* 좌석 번호 흰색 이름표 */
+.pm .cell b {
+  display: inline-block !important;
+  min-width: 34px;
+  padding: 3px 6px !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #282323 !important;
+  font-size: .88rem !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .14);
+}
+
+/* 이용 가능 및 남은 시간 글씨 */
+.pm .cell small {
+  margin-top: 3px;
+  color: inherit !important;
+  font-size: .7rem !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  letter-spacing: -.5px;
+  text-shadow: none !important;
+}
+
+/* 범례도 선명하게 */
+.legend {
+  font-weight: 800;
+}
+
+.legend i {
+  border: 1px solid rgba(0, 0, 0, .18);
+}
