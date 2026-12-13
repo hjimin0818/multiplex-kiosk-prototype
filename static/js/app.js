@@ -56,7 +56,7 @@ function chMin(v){d.min=Math.min(150,Math.max(15,v));d.timeChosen=true;render()}
 const V={
 home(){const f=free().length,u=SEATS.length-f,q=S.wait.length;return {m:`<h2>이용 안내</h2><div class="stats" style="margin-top:10px"><div class="card stat"><small>이용 가능 좌석</small><b>${f}</b></div><div class="card stat"><small>이용 중인 좌석</small><b>${u}</b></div></div>
 ${f?'':`<div class="banner">현재 만석입니다 · 대기 ${q}명<br>예상 대기 시간 약 ${est(q)}분</div>`}${f&&q?`<div class="card"><p>대기자 ${q}명 · 예상 대기 약 ${est(q)}분</p></div>`:''}
-<button onclick="${f?`startAuth('reg')`:`flow='wait';d={};go('waitFull')`}">${f?'이용 등록하기':'대기 등록하기'}</button><button class="sec" onclick="startAuth('exit')">퇴장 처리</button><div class="card"><p style="font-size:1rem;margin-bottom:8px">좌석 현황 (실시간)</p>${seatMap(false)}</div><button class="sec" style="font-size:1rem;min-height:48px;padding:8px" onclick="go('lang')">🌐 언어 변경 / Language</button><div class="row"><button class="sec" style="font-size:.9rem;min-height:44px;padding:8px" onclick="testFill()">테스트: 만석 만들기</button><button class="sec" style="font-size:.9rem;min-height:44px;padding:8px" onclick="testReset()">테스트 데이터 초기화</button></div>`}},
+<button onclick="${f?`startAuth('reg')`:`flow='wait';d={};go('waitFull')`}">${f?'이용 등록하기':'대기 등록하기'}</button><button class="sec" onclick="startAuth('exit')">퇴장 처리</button><button class="sec" onclick="startAuth('info')">내 정보 확인하기</button><div class="card"><p style="font-size:1rem;margin-bottom:8px">좌석 현황 (실시간)</p>${seatMap(false)}</div><button class="sec" style="font-size:1rem;min-height:48px;padding:8px" onclick="go('lang')">🌐 언어 변경 / Language</button><div class="row"><button class="sec" style="font-size:.9rem;min-height:44px;padding:8px" onclick="testFill()">테스트: 만석 만들기</button><button class="sec" style="font-size:.9rem;min-height:44px;padding:8px" onclick="testReset()">테스트 데이터 초기화</button></div>`}},
 authSel(){return {m:`<h2>본인 인증 방법을 선택해 주세요</h2><button style="padding:50px 10px;font-size:1.9rem" onclick="d.method='nfc';go('authRun')">🪪 학생증 태그</button><button style="padding:50px 10px;font-size:1.9rem" onclick="d.method='qr';go('authRun')">📱 도서관 모바일 출입증 QR</button>`}},
 authRun(){const n=d.method==='nfc';return {m:`<h2>${n?'학생증을 단말기에 태그해 주세요':'모바일 출입증 QR을 스캐너에 대 주세요'}</h2><div class="nfc">${n?'🪪 ))))':'▣ QR'}</div><div class="card"><p style="font-size:1rem">테스트 계정 선택 (시뮬레이션)</p><select id="stu">${STU.map(s=>`<option>${s}</option>`).join('')}</select></div><button onclick="authOk()">테스트용 인증 성공</button>`}},
 seats(){return {m:`<h2>좌석을 선택해 주세요</h2>${seatMap(true)}<div class="card"><p>${d.seat?`선택 좌석 <b>${d.seat}</b> · 이용 가능`:'이용 가능한 좌석을 눌러 주세요'}</p></div><button class="action-next" ${d.seat?'':'disabled'} onclick="go('time')">다음</button>`}},
@@ -93,9 +93,514 @@ function wpick(id,i){const H=document.getElementById('wh');if(id==='wm'&&i===3&&
 function showTimeWarning(){const w=document.getElementById('time-warning');if(w)w.style.display='block'}
 function updateUnavailable(){const H=document.getElementById('wh'),M=document.getElementById('wm');if(!H||!M)return;const isTwo=Math.round(H.scrollTop/56)===2;const item=M.children[3];if(item)item.classList.toggle('unavailable',isTwo)}
 function initWheel(){const H=document.getElementById('wh'),M=document.getElementById('wm');if(!H||!M)return;H.scrollTop=Math.floor(d.min/60)*56;M.scrollTop=(d.min%60)/15*56;updateUnavailable();let t;const end=()=>{updateUnavailable();clearTimeout(t);t=setTimeout(()=>{const h=Math.round(H.scrollTop/56),m=Math.round(M.scrollTop/56);let v=h*60+m*15;const c=Math.min(150,Math.max(15,v));d.min=c;if(c!==v){showTimeWarning();H.scrollTo({top:Math.floor(c/60)*56,behavior:'smooth'});M.scrollTo({top:(c%60)/15*56,behavior:'smooth'})}document.getElementById('tinfo').innerHTML=tinfo();updateUnavailable()},140)};H.addEventListener('scroll',end);M.addEventListener('scroll',end)}
-V.time=function(){const col=(id,arr)=>`<div class="wc" id="${id}">`+arr.map((t,i)=>`<div class="wi" onclick="wpick('${id}',${i})">${t}</div>`).join('')+`</div>`;return {m:`<style>.wc{width:170px;height:168px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:56px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}.wc::-webkit-scrollbar{display:none}.wi{height:56px;line-height:56px;text-align:center;font-size:2rem;font-weight:800;scroll-snap-align:center;color:var(--burgundy);cursor:pointer}.wi.unavailable{color:#c9b9b9;text-decoration:line-through;opacity:.7;cursor:not-allowed}.wbar{position:absolute;left:0;right:0;top:56px;height:56px;border-radius:14px;background:rgba(128,35,55,.12);border:2px solid var(--burgundy);pointer-events:none}</style><h2>이용 시간을 선택해 주세요</h2><div class="card" style="position:relative;display:flex;justify-content:center;gap:10px;padding:0"><div class="wbar"></div>${col('wh',['0시간','1시간','2시간'])}${col('wm',['00분','15분','30분','45분'])}</div><p style="font-size:1rem">위아래로 돌려서 선택 · 15분 단위 · 최대 2시간 30분</p><p id="time-warning" class="time-warning" style="display:none;color:#9b4353;background:#f8e8e9;border-radius:12px;padding:10px;font-weight:700">2시간 45분은 선택할 수 없습니다. 최대 이용 시간은 2시간 30분입니다.</p><div id="tinfo">${tinfo()}</div><button onclick="go('lockers')">다음</button>`}};
+V.time=function(){const col=(id,arr)=>`<div class="wc" id="${id}">`+arr.map((t,i)=>`<div class="wi" onclick="wpick('${id}',${i})">${t}</div>`).join('')+`</div>`;return {m:`<style>.wc{width:170px;height:168px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:56px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}.wc::-webkit-scrollbar{display:none}.wi{height:56px;line-height:56px;text-align:center;font-size:2rem;font-weight:800;scroll-snap-align:center;color:var(--burgundy);cursor:pointer}.wi.unavailable{visibility:hidden;pointer-events:none}.wbar{position:absolute;left:0;right:0;top:56px;height:56px;border-radius:14px;background:rgba(128,35,55,.12);border:2px solid var(--burgundy);pointer-events:none}</style><h2>이용 시간을 선택해 주세요</h2><div class="card" style="position:relative;display:flex;justify-content:center;gap:10px;padding:0"><div class="wbar"></div>${col('wh',['0시간','1시간','2시간'])}${col('wm',['00분','15분','30분','45분'])}</div><p style="font-size:1rem">위아래로 돌려서 선택 · 15분 단위 · 최대 2시간 30분</p><p id="time-warning" class="time-warning" style="display:none;color:#9b4353;background:#f8e8e9;border-radius:12px;padding:10px;font-weight:700">2시간 45분은 선택할 수 없습니다. 최대 이용 시간은 2시간 30분입니다.</p><div id="tinfo">${tinfo()}</div><button onclick="go('lockerGuide')">다음</button>`}};
 function render(){const v=V[scr](),a=document.getElementById('app');
 const foot=v.f||((v.nb&&v.nh)?'':'');
 const f2=v.f?v.f+(v.nf?'':''):foot;
 a.innerHTML=T(hd+`<main>${v.m}</main>`+(v.f?`<footer>${v.f}</footer>`:(foot?`<footer>${foot}</footer>`:'')));const nav=document.querySelector('.top-nav');if(nav){nav.innerHTML=scr==='lang'?'':'<button class="top-back" onclick="topBack()">← 이전</button><button class="top-home" onclick="startScreen()" aria-label="처음 화면으로" title="처음 화면으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.2V21h13V9.2M9.5 21v-7h5v7"/></svg></button>';}document.querySelector('main').scrollTop=0;if(scr==='time')initWheel()}
+
+// HMIB_FEEDBACK_UPDATE_V1
+
+const AUTO_RETURN_MS = 5000;
+
+function autoReturn(screen) {
+  setTimeout(() => {
+    if (scr === screen) startScreen();
+  }, AUTO_RETURN_MS);
+}
+
+function goAuto(screen) {
+  hist.push(scr);
+  scr = screen;
+  render();
+  autoReturn(screen);
+}
+
+function authOk() {
+  sid = document.getElementById('stu').value;
+  const waitIndex = S.wait.findIndex(w => w.sid === sid);
+
+  if (flow === 'info') {
+    if (mine()) return go('activeInfo');
+    if (waitIndex >= 0) return go('waitInfoMine');
+    return go('infoNone');
+  }
+
+  if (flow === 'exit') {
+    if (!mine()) {
+      toast('이용 중인 좌석이 없습니다.');
+      return home();
+    }
+    return go('exitInfo');
+  }
+
+  if (mine()) {
+    d.dupId = mine();
+    return goAuto('duplicateUse');
+  }
+
+  if (flow === 'reg' && waitIndex >= 0) {
+    return goAuto('duplicateWait');
+  }
+
+  if (flow === 'wait') {
+    if (waitIndex >= 0) return goAuto('duplicateWait');
+    return go('phone');
+  }
+
+  if (!free().length) {
+    toast('방금 만석이 되었습니다. 대기 등록으로 이동합니다.');
+    flow = 'wait';
+    return go('waitFull');
+  }
+
+  go('seats');
+}
+
+function startUse() {
+  const s = S.seats[d.seat];
+
+  if (!s) {
+    toast('예약이 만료되었습니다.');
+    return home();
+  }
+
+  s.start = now();
+  s.end = now() + s.min * 60000;
+
+  // 좌석 이용을 시작하면 기존 대기 내역 삭제
+  S.wait = S.wait.filter(w => w.sid !== sid);
+
+  save();
+  hist = [];
+  scr = 'active';
+  render();
+  autoReturn('active');
+}
+
+function regWait() {
+  S.wait.push({
+    sid,
+    phone: d.phone,
+    t: now()
+  });
+
+  save();
+  hist = [];
+  scr = 'waitDone';
+  render();
+  autoReturn('waitDone');
+}
+
+function doExit() {
+  const id = mine();
+
+  d.exId = id;
+  d.exLk = S.seats[id].locker;
+
+  release(id);
+  promote();
+  save();
+
+  hist = [];
+  scr = 'exitDone';
+  render();
+  autoReturn('exitDone');
+}
+
+function promote() {
+  if (S.wait.length && free().length) {
+    const w = S.wait.shift();
+
+    toast(
+      '대기 1순위(' +
+      w.phone.slice(-4) +
+      ')에게 문자 발송(시뮬레이션): 좌석이 비었습니다'
+    );
+  }
+}
+
+function cancelMyWait() {
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  if (index >= 0) {
+    S.wait.splice(index, 1);
+    save();
+  }
+
+  hist = [];
+  scr = 'waitCancelDone';
+  render();
+  autoReturn('waitCancelDone');
+}
+
+V.lockerGuide = function () {
+  return {
+    m: `
+      <h2>사물함 이용 안내</h2>
+
+      <div class="card locker-guide">
+        <div class="locker-guide-icon">👟 🔒</div>
+
+        <p>
+          리모델링된 멀티플렉스존은 신발을 벗고
+          편안하게 이용하는 휴식 공간입니다.
+        </p>
+
+        <div class="banner">
+          신발과 개인 물품은 반드시 사물함에 보관해 주세요.
+        </div>
+
+        <p style="font-size:1rem">
+          사물함은 좌석 이용 시간과 동일하게 제공되며,
+          퇴장할 때 함께 반납됩니다.
+        </p>
+      </div>
+
+      <button onclick="go('lockers')">
+        확인하고 사물함 선택하기
+      </button>
+    `
+  };
+};
+
+V.notice = function () {
+  return {
+    m: `
+      <h2>이용 주의사항</h2>
+
+      <div class="card notice">
+        <ul style="padding-left:22px;margin:0">
+          <li>좌석은 예약한 시간 동안만 이용할 수 있습니다.</li>
+          <li>이용 종료 10분 전부터 좌석 정리를 준비해 주세요.</li>
+          <li>종료 시간이 되면 좌석을 정리하고 퇴장해 주세요.</li>
+          <li>신발과 개인 물품은 사물함에 보관해 주세요.</li>
+          <li>비닐봉지처럼 소리가 나는 물품과 큰 짐은 사물함에 넣어 주세요.</li>
+          <li>다른 이용자를 위해 조용하고 차분한 분위기를 유지해 주세요.</li>
+          <li>시설과 물품을 깨끗하게 사용해 주세요.</li>
+        </ul>
+      </div>
+
+      ${info([
+        ['좌석', d.seat],
+        ['사물함', d.locker + '번'],
+        ['이용 시간', fD(d.min)]
+      ])}
+    `,
+    f: `
+      <button class="sec" onclick="back()">취소</button>
+      <button onclick="confirmRes()">확인 및 예약 확정</button>
+    `,
+    nf: 1
+  };
+};
+
+V.activeInfo = function () {
+  const id = mine();
+
+  if (!id) return V.infoNone();
+
+  const s = S.seats[id];
+
+  return {
+    m: `
+      <h2>현재 이용 정보</h2>
+
+      <div class="big">
+        ${s.end ? fR(remM(s.end)) : '시작 전'}
+      </div>
+
+      ${info([
+        ['좌석 번호', id],
+        ['사물함 번호', s.locker ? s.locker + '번' : '이용 안 함'],
+        ['종료 예정 시간', s.end ? fT(s.end) : '시작 전']
+      ])}
+
+      <button onclick="flow='exit';go('exitInfo')">
+        퇴장 처리로 이동
+      </button>
+    `
+  };
+};
+
+V.waitInfoMine = function () {
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  if (index < 0) return V.infoNone();
+
+  const w = S.wait[index];
+
+  return {
+    m: `
+      <h2>현재 대기 정보</h2>
+
+      ${info([
+        ['등록 시각', fT(w.t)],
+        ['현재 대기 순서', (index + 1) + '번째'],
+        ['내 앞 대기 인원', index + '명'],
+        ['예상 대기 시간', '약 ' + est(index) + '분'],
+        ['전화번호', fmtPh(w.phone)]
+      ])}
+
+      <button class="sec" onclick="go('waitCancelConfirm')">
+        대기 취소
+      </button>
+    `
+  };
+};
+
+V.infoNone = function () {
+  return {
+    m: `
+      <h2>내 정보 확인</h2>
+
+      <div class="banner">
+        현재 이용 중이거나 대기 중인 내역이 없습니다.
+      </div>
+
+      <button onclick="home()">홈으로</button>
+    `
+  };
+};
+
+V.duplicateUse = function () {
+  const id = d.dupId || mine();
+  const s = id ? S.seats[id] : null;
+
+  return {
+    m: `
+      <h2>이미 이용 중인 좌석이 있습니다</h2>
+
+      ${s ? info([
+        ['좌석 번호', id],
+        ['사물함 번호', s.locker ? s.locker + '번' : '이용 안 함'],
+        ['남은 시간', s.end ? fR(remM(s.end)) : '시작 전']
+      ]) : ''}
+
+      <div class="banner">
+        한 사람당 한 자리만 이용할 수 있습니다.
+        기존 이용을 종료한 후 다시 등록해 주세요.
+      </div>
+
+      <p class="auto-return">
+        5초 후 처음 화면으로 돌아갑니다.
+      </p>
+    `,
+    nb: 1,
+    nh: 1
+  };
+};
+
+V.duplicateWait = function () {
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  return {
+    m: `
+      <h2>이미 대기 등록되어 있습니다</h2>
+
+      ${index >= 0 ? info([
+        ['등록 시각', fT(S.wait[index].t)],
+        ['현재 대기 순서', (index + 1) + '번째'],
+        ['예상 대기 시간', '약 ' + est(index) + '분']
+      ]) : ''}
+
+      <div class="banner">
+        중복으로 대기 등록할 수 없습니다.
+      </div>
+
+      <p class="auto-return">
+        5초 후 처음 화면으로 돌아갑니다.
+      </p>
+    `,
+    nb: 1,
+    nh: 1
+  };
+};
+
+V.waitCancelConfirm = function () {
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  if (index < 0) return V.infoNone();
+
+  return {
+    m: `
+      <h2>대기를 취소할까요?</h2>
+
+      ${info([
+        ['등록 시각', fT(S.wait[index].t)],
+        ['현재 대기 순서', (index + 1) + '번째']
+      ])}
+
+      <div class="banner">
+        취소한 대기 순서는 복구할 수 없습니다.
+      </div>
+    `,
+    f: `
+      <button class="sec" onclick="back()">아니요</button>
+      <button onclick="cancelMyWait()">네, 취소할게요</button>
+    `,
+    nf: 1
+  };
+};
+
+V.waitCancelDone = function () {
+  return {
+    m: `
+      <h2>대기가 취소되었습니다</h2>
+
+      <p>대기 내역이 정상적으로 삭제되었습니다.</p>
+
+      <p class="auto-return">
+        5초 후 처음 화면으로 돌아갑니다.
+      </p>
+    `,
+    nb: 1,
+    nh: 1
+  };
+};
+
+V.exitConfirm = function () {
+  const id = mine();
+  const s = id ? S.seats[id] : null;
+
+  if (!s) return V.infoNone();
+
+  return {
+    m: `
+      <h2>정말 퇴장하시겠습니까?</h2>
+
+      ${s.locker ? `
+        <div class="banner">
+          사물함(${s.locker}번)의 신발과 개인 물품을
+          모두 챙겼는지 확인해 주세요.
+        </div>
+      ` : ''}
+
+      ${info([
+        ['좌석 번호', id],
+        ['사물함 번호', s.locker ? s.locker + '번' : '이용 안 함']
+      ])}
+    `,
+    f: `
+      <button class="sec" onclick="back()">아니요</button>
+      <button onclick="doExit()">네, 퇴장할게요</button>
+    `,
+    nf: 1
+  };
+};
+
+V.waitStatus = function () {
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  if (index < 0) {
+    return {
+      m: `
+        <h2>대기 현황</h2>
+
+        <div class="banner">
+          대기 내역이 없습니다.<br>
+          이미 입장했거나 취소되었습니다.
+        </div>
+
+        <p>현재 이용 가능 좌석 ${free().length}석</p>
+      `,
+      nb: 1
+    };
+  }
+
+  const w = S.wait[index];
+
+  return {
+    m: `
+      <h2>실시간 대기 현황</h2>
+
+      <div class="big">${index + 1}번째</div>
+
+      ${info([
+        ['등록 시각', fT(w.t)],
+        ['내 앞 대기 인원', index + '명'],
+        ['예상 대기 시간', '약 ' + est(index) + '분'],
+        ['전화번호', w.phone.slice(0, 3) + '-****-' + w.phone.slice(-4)],
+        ['최종 확인', fT(now())]
+      ])}
+
+      <p style="font-size:1rem">
+        이 화면은 자동으로 갱신됩니다.
+      </p>
+
+      <button class="sec" onclick="go('waitCancelConfirm')">
+        대기 취소
+      </button>
+    `,
+    nb: 1
+  };
+};
+
+// 기존 완료 화면에 자동 복귀 안내 추가
+const originalActiveView = V.active;
+V.active = function () {
+  const view = originalActiveView();
+
+  view.m += `
+    <p class="auto-return">
+      5초 후 처음 화면으로 돌아갑니다.
+    </p>
+  `;
+
+  return view;
+};
+
+const originalWaitDoneView = V.waitDone;
+V.waitDone = function () {
+  const view = originalWaitDoneView();
+  const index = S.wait.findIndex(w => w.sid === sid);
+
+  if (index >= 0) {
+    view.m = view.m.replace(
+      '</h2>',
+      '</h2>' + info([['등록 시각', fT(S.wait[index].t)]])
+    );
+  }
+
+  view.m += `
+    <p class="auto-return">
+      5초 후 처음 화면으로 돌아갑니다.
+    </p>
+  `;
+
+  return view;
+};
+
+const originalExitDoneView = V.exitDone;
+V.exitDone = function () {
+  const view = originalExitDoneView();
+
+  view.m += `
+    <p class="auto-return">
+      5초 후 처음 화면으로 돌아갑니다.
+    </p>
+  `;
+
+  return view;
+};
+
+// 새 화면 영어 번역
+DICT.push(
+  ['내 정보 확인하기', 'My information'],
+  ['사물함 이용 안내', 'Locker information'],
+  ['확인하고 사물함 선택하기', 'Continue to locker selection'],
+  ['현재 이용 정보', 'Current usage information'],
+  ['현재 대기 정보', 'Current waitlist information'],
+  ['등록 시각', 'Registered at'],
+  ['남은 시간', 'Time remaining'],
+  ['대기 취소', 'Cancel waitlist'],
+  ['대기를 취소할까요?', 'Cancel your waitlist registration?'],
+  ['아니요', 'No'],
+  ['네, 취소할게요', 'Yes, cancel'],
+  ['대기가 취소되었습니다', 'Waitlist registration cancelled'],
+  ['정말 퇴장하시겠습니까?', 'Are you sure you want to check out?'],
+  ['네, 퇴장할게요', 'Yes, check out'],
+  ['5초 후 처음 화면으로 돌아갑니다.', 'Returning to the start screen in 5 seconds.']
+);
+
 render();

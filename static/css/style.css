@@ -91,3 +91,26 @@ select{border-color:#e3c9c2;border-radius:14px}
 .language-actions button.sec{border-width:1.8px}
 .language-actions .flag{font-size:1.8rem}.language-actions .flag-img{width:48px;height:48px;display:inline-block;object-fit:cover;border-radius:50%;flex:0 0 48px;border:1.5px solid rgba(90,35,43,.18);box-sizing:border-box}.language-actions .chevron{position:absolute;right:28px;font-size:2.1rem;font-weight:400;line-height:1}
 @media(max-height:850px){.welcome-art{height:215px}.welcome-copy .eng-title{margin-bottom:10px}.language-actions button{min-height:66px}}
+
+
+/* HMIB_FEEDBACK_UPDATE_V1 */
+
+.locker-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.locker-guide-icon {
+  font-size: 4rem;
+  text-align: center;
+}
+
+.auto-return {
+  padding: 12px;
+  border-radius: 14px;
+  background: #f4e5dc;
+  color: #7d2638;
+  font-weight: 700;
+  text-align: center;
+}
