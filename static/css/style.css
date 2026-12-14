@@ -683,3 +683,28 @@ header .swu-logo {
 .diagram-facilities {
   display: none !important;
 }
+
+/* HMIB_PHONE_NOTICE */
+
+.phone-purpose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1.5px solid #d5b9b2;
+  border-radius: 15px;
+  background: #fff1eb;
+}
+
+.phone-purpose span {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+}
+
+.phone-purpose p {
+  color: #70443f;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}

@@ -1083,4 +1083,42 @@ autoReturn = function (screen) {
   }, 5000);
 };
 
+
+// HMIB_PHONE_NOTICE
+
+const originalPhoneView = V.phone;
+
+V.phone = function () {
+  const view = originalPhoneView();
+
+  const message = flow === 'wait'
+    ? '실시간으로 업데이트되는 대기 현황 링크를 문자로 보내드려요.'
+    : '좌석 이용 정보와 이용 종료 안내를 문자로 보내드려요.';
+
+  view.m = view.m.replace(
+    '</h2>',
+    `
+      </h2>
+
+      <div class="phone-purpose">
+        <span>💬</span>
+        <p>${message}</p>
+      </div>
+    `
+  );
+
+  return view;
+};
+
+DICT.push(
+  [
+    '좌석 이용 정보와 이용 종료 안내를 문자로 보내드려요.',
+    'We will text your seat information and usage-end reminder.'
+  ],
+  [
+    '실시간으로 업데이트되는 대기 현황 링크를 문자로 보내드려요.',
+    'We will text you a link with live waitlist updates.'
+  ]
+);
+
 render();
