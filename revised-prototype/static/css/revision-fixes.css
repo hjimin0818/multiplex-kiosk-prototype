@@ -1,0 +1,77 @@
+
+/* REVISED_USABILITY_FIXES_V2 */
+
+.kiosk-number-input {
+  cursor: pointer;
+}
+
+.kiosk-number-input.keypad-active {
+  border-color: #8f2638 !important;
+  outline: 3px solid rgba(143, 38, 56, .14) !important;
+  background: #fffaf7 !important;
+}
+
+.touch-keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border: 1.5px solid #dfc7c0;
+  border-radius: 17px;
+  background: #f7ede8;
+}
+
+.touch-keypad > strong {
+  color: #7d3541;
+  font-size: .83rem;
+  text-align: center;
+}
+
+.touch-key-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.touch-key-grid button {
+  min-height: 51px;
+  padding: 8px;
+  border-radius: 13px;
+  font-size: 1.25rem;
+  box-shadow: none;
+}
+
+.touch-key-grid .keypad-function {
+  border: 1.5px solid #a85866;
+  background: #fffaf7;
+  color: #7d2638;
+  font-size: .76rem;
+}
+
+.start-information {
+  color: #6f4a45;
+  font-size: .9rem;
+}
+
+.message-sent-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1.5px solid #d5b9b2;
+  border-radius: 16px;
+  background: #fff1eb;
+}
+
+.message-sent-notice span {
+  flex: 0 0 auto;
+  font-size: 1.35rem;
+}
+
+.message-sent-notice p {
+  color: #70443f;
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.45;
+  text-align: left;
+}
