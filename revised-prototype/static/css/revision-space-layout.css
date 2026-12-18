@@ -1,0 +1,77 @@
+
+/* REVISED_SPACE_LAYOUT_V2 */
+
+.revised-floor-row {
+  margin-bottom: 10px;
+}
+
+.revised-floor-row:last-child {
+  margin-bottom: 0;
+}
+
+.revised-floor-row .floor-seats {
+  gap: 14px !important;
+}
+
+.revised-floor-row .diagram-seat {
+  min-height: 66px !important;
+}
+
+/* 실제 사물함 배치 */
+.physical-locker-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 60px 60px 60px 60px;
+  gap: 5px;
+  padding: 11px;
+  border: 3px solid #c69b58;
+  border-radius: 13px;
+  background: #e4bd7d;
+}
+
+.locker-cell {
+  display: flex;
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 5px 2px !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #a87d45;
+  border-radius: 5px;
+  background: #efe0ad;
+  color: #543c25;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35) !important;
+  font-size: .72rem !important;
+}
+
+.locker-cell b {
+  font-size: .9rem;
+}
+
+.locker-cell small {
+  margin-top: 2px;
+  font-size: .56rem;
+  font-weight: 750;
+}
+
+.locker-cell.used {
+  border-color: #9c7772;
+  background: #d7c6c1;
+  color: #685552;
+  opacity: .7;
+}
+
+.locker-cell.selected {
+  border: 3px solid #2387b8;
+  background: #61bce6;
+  color: #123f54;
+}
+
+.locker-cell:disabled {
+  opacity: .7 !important;
+}
+
+.locker-legend {
+  margin-top: 9px;
+}
